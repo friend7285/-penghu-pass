@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>澎湖TOP旅行通 | 航班卡產生器</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <span class="pier">Pier<em>3</em></span>
+      <span class="logo-sub">三號港免稅商店</span>
+    </div>
+    <div class="header-title">澎湖TOP旅行通｜航班卡產生器</div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ====== FORM ====== -->
+  <section class="form-panel">
+    <h2 class="section-label">填寫資料</h2>
+
+    <div class="field">
+      <label>客戶姓名</label>
+      <input id="cname" type="text" placeholder="王小明" />
+    </div>
+
+    <div class="field">
+      <label>交通方式</label>
+      <div class="toggle-row">
+        <button class="tog active" id="togAir" onclick="setType('air')">✈ 飛機（機場）</button>
+        <button class="tog" id="togSea" onclick="setType('sea')">⚓ 輪船（碼頭）</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label id="codeLabel">機場條碼號碼</label>
+      <input id="codeNum" type="text" placeholder="AP401635" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>離境日期</label>
+        <input id="depDate" type="text" placeholder="2025/07/03" />
+      </div>
+      <div class="field">
+        <label>離境時間</label>
+        <input id="depTime" type="text" placeholder="16:00" />
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>航班 / 船班號</label>
+        <input id="flight" type="text" placeholder="B7-456" />
+      </div>
+      <div class="field">
+        <label>目的地</label>
+        <input id="dest" type="text" placeholder="台北 TSA" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>溫馨提醒文字</label>
+      <textarea id="reminder" rows="3">請持此憑證至各優惠廠台換取離境航班卡再行購物，感謝您的配合～並祝您購物愉快</textarea>
+    </div>
+
+    <button class="btn-gen" onclick="generate()">✦ 產生電子航班卡</button>
+
+    <div class="share-box" id="shareBox" style="display:none">
+      <div class="share-label">分享連結（Data URL）</div>
+      <div class="share-url" id="shareUrl" onclick="copyUrl()">產生後顯示…</div>
+      <div class="share-hint" id="shareHint">點擊複製連結</div>
+      <button class="btn-dl" onclick="downloadCard()">↓ 下載 PNG 圖片</button>
+    </div>
+  </section>
+
+  <!-- ====== PREVIEW ====== -->
+  <section class="preview-panel">
+    <h2 class="section-label">即時預覽</h2>
+    <canvas id="cardCanvas"></canvas>
+    <p class="preview-hint">填寫左側資料後點「產生」</p>
+  </section>
+</main>
+
+<script src="card.js"></script>
+</body>
+</html>
